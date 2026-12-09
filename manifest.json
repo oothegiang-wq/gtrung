@@ -1,0 +1,18 @@
+{
+  "name": "Gtrung - Lấy trộm một quả trứng!",
+  "short_name": "Gtrung",
+  "description": "Game 3D Lấy trộm một quả trứng! trực tuyến trên điện thoại",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1e3a8a",
+  "theme_color": "#16a34a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%232563eb'/><stop offset='100%' stop-color='%2338bdf8'/></linearGradient><radialGradient id='glow' cx='50%' cy='42%' r='45%'><stop offset='0%' stop-color='%23fef08a' stop-opacity='1'/><stop offset='60%' stop-color='%23f59e0b' stop-opacity='0.45'/><stop offset='100%' stop-color='%23f59e0b' stop-opacity='0'/></radialGradient><linearGradient id='egg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ffffff'/><stop offset='45%' stop-color='%23fde047'/><stop offset='100%' stop-color='%23ea580c'/></linearGradient></defs><rect width='512' height='512' rx='112' fill='url(%23sky)'/><rect x='0' y='360' width='512' height='152' fill='%234ade80'/><rect x='0' y='360' width='512' height='24' fill='%2322c55e'/><circle cx='256' cy='210' r='190' fill='url(%23glow)'/><path d='M256 78 C328 78 368 168 368 242 C368 312 318 354 256 354 C194 354 144 312 144 242 C144 168 184 78 256 78 Z' fill='url(%23egg)' stroke='%23ffffff' stroke-width='10'/><path d='M210 155 L235 190 L215 215 L245 245' fill='none' stroke='%23f97316' stroke-width='8' stroke-linecap='round'/><rect x='130' y='305' width='54' height='115' rx='18' transform='rotate(-22 130 305)' fill='%23fde68a' stroke='%231e293b' stroke-width='8'/><rect x='328' y='285' width='54' height='115' rx='18' transform='rotate(22 328 285)' fill='%23fde68a' stroke='%231e293b' stroke-width='8'/><circle cx='395' cy='115' r='14' fill='%23ffffff'/><circle cx='115' cy='145' r='10' fill='%23fef08a'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
