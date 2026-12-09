@@ -21,7 +21,17 @@
     }
     #game-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
 
-    /* Verified Badge */
+    /* Portrait rotation prompt so game stays landscape like real mobile game */
+    #rotate-notice {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(15, 23, 42, 0.94); color: #fff;
+      align-items: center; justify-content: center; flex-direction: column;
+      text-align: center; padding: 20px; gap: 10px;
+    }
+    @media (orientation: portrait) and (max-width: 900px) {
+      #rotate-notice.show-when-ingame { display: flex; }
+    }
+
     .v-badge {
       display: inline-flex; align-items: center; justify-content: center;
       width: 15px; height: 15px; border-radius: 50%; background: #0ea5e9; color: #fff;
@@ -33,11 +43,9 @@
       font-weight: 900; padding: 1px 5px; border-radius: 5px; margin-left: 4px; letter-spacing: 0.4px;
     }
 
-    /* HUD */
     #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
     .interactive { pointer-events: auto; }
 
-    /* Top Bar Roblox Style */
     .top-left-bar {
       position: absolute; top: 8px; left: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
     }
@@ -66,7 +74,6 @@
       white-space: nowrap; pointer-events: none;
     }
 
-    /* Left Side Buttons */
     .left-menu-stack {
       position: absolute; top: 96px; left: 10px; display: flex; flex-direction: column; gap: 8px;
     }
@@ -86,7 +93,6 @@
       display: flex; align-items: center; justify-content: center;
     }
 
-    /* Bottom Left Stats */
     .bottom-left-stats {
       position: absolute; bottom: 10px; left: 12px; display: flex; flex-direction: column; gap: 5px;
     }
@@ -103,7 +109,6 @@
       justify-content: center; cursor: pointer; text-shadow: none;
     }
 
-    /* Top Right Player List + Egg/Pet Buttons */
     .top-right-panel {
       position: absolute; top: 8px; right: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
     }
@@ -132,7 +137,6 @@
     .sq-egg { background: linear-gradient(180deg, #f87171, #dc2626); }
     .sq-pet { background: linear-gradient(180deg, #fb923c, #ea580c); }
 
-    /* Bottom Center Hotbar */
     .hotbar {
       position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
       display: flex; gap: 8px;
@@ -152,7 +156,6 @@
       position: absolute; top: 2px; left: 5px; font-size: 9px; font-weight: 800; opacity: 0.75;
     }
 
-    /* Bottom Right Controls (Jump, ShiftLock, Reset Timer) */
     .bottom-right-controls {
       position: absolute; bottom: 12px; right: 14px; display: flex; align-items: flex-end; gap: 10px;
     }
@@ -177,22 +180,22 @@
       display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; font-weight: 900;
     }
 
-    /* Dynamic Joystick Zone */
+    /* Strict single-corner Joystick Zone so tapping other buttons never pops joystick */
     #joystick-zone {
-      position: absolute; left: 0; top: 48px; width: 42%; bottom: 72px; pointer-events: auto;
+      position: fixed; left: 16px; bottom: 86px; width: 124px; height: 124px;
+      pointer-events: auto; z-index: 12;
     }
     #joy-base {
       position: fixed; width: 104px; height: 104px; border-radius: 50%;
-      background: rgba(255,255,255,0.16); border: 2.5px solid rgba(255,255,255,0.45);
-      transform: translate(-50%, -50%); display: none; pointer-events: none;
+      background: rgba(255,255,255,0.18); border: 2.5px solid rgba(255,255,255,0.5);
+      transform: translate(-50%, -50%); display: none; pointer-events: none; z-index: 13;
     }
     #joy-knob {
       position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 50%;
-      background: rgba(255,255,255,0.78); transform: translate(-50%, -50%);
+      background: rgba(255,255,255,0.82); transform: translate(-50%, -50%);
       box-shadow: 0 3px 8px rgba(0,0,0,0.4);
     }
 
-    /* Context Action Prompt (Pick egg / Hatch / Treadmill / Buy Trail) */
     #context-action-btn {
       position: absolute; bottom: 82px; left: 50%; transform: translateX(-50%);
       background: linear-gradient(180deg, #fde047, #f59e0b); color: #1e293b;
@@ -202,7 +205,6 @@
     }
     #context-action-btn:active { transform: translateX(-50%) scale(0.95); }
 
-    /* Toast & Banner */
     #toast-box {
       position: absolute; top: 52px; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; z-index: 40;
@@ -214,7 +216,6 @@
     }
     @keyframes fadeSlide { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Chat Drawer */
     #chat-drawer {
       position: absolute; top: 50px; left: 10px; width: 255px; background: rgba(15, 23, 42, 0.85);
       border: 1.5px solid rgba(255,255,255,0.22); border-radius: 12px; color: #fff;
@@ -229,7 +230,6 @@
       background: #2563eb; color: #fff; border: none; padding: 0 12px; font-weight: 800; cursor: pointer;
     }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(5px);
       z-index: 50; display: none; align-items: center; justify-content: center; padding: 14px;
@@ -262,7 +262,6 @@
     .action-btn.red { background: linear-gradient(180deg, #f43f5e, #be123c); }
     .action-btn.gold { background: linear-gradient(180deg, #facc15, #ca8a04); color: #0f172a; }
 
-    /* Auth Screen */
     #auth-screen {
       position: fixed; inset: 0; z-index: 100;
       background: radial-gradient(circle at top, #1d4ed8, #0f172a 75%);
@@ -284,7 +283,6 @@
     }
     .auth-tab.active { background: #22c55e; color: #fff; }
 
-    /* Hatch Reveal Overlay */
     #hatch-overlay {
       position: fixed; inset: 0; z-index: 90; background: rgba(2,6,23,0.88);
       display: none; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center;
@@ -296,7 +294,6 @@
     }
     @keyframes wobble { from { transform: rotate(-10deg) scale(0.96); } to { transform: rotate(10deg) scale(1.06); } }
 
-    /* Admin Grid */
     .admin-section { background: #0f172a; border-radius: 12px; padding: 11px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.12); }
     .admin-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
     .admin-input {
@@ -306,6 +303,12 @@
   </style>
 </head>
 <body>
+
+  <div id="rotate-notice">
+    <div style="font-size:40px;">🔄📱</div>
+    <div style="font-size:18px;font-weight:900;">Xoay ngang điện thoại để chơi Gtrung</div>
+    <div style="font-size:12px;color:#93c5fd;">Chế độ chơi ngang giúp góc nhìn 3D và nút điều khiển rộng rãi hơn.</div>
+  </div>
 
   <!-- AUTH SCREEN -->
   <div id="auth-screen">
@@ -333,7 +336,6 @@
 
   <!-- HUD -->
   <div id="hud">
-    <!-- Top Left Roblox Bar -->
     <div class="top-left-bar">
       <div class="rbx-pill interactive" onclick="openModal('modal-profile')">
         <span>👤</span>
@@ -349,10 +351,8 @@
       </div>
     </div>
 
-    <!-- Center Game Title -->
     <div class="game-title-banner">Lấy trộm một quả trứng!</div>
 
-    <!-- Left Menu Buttons -->
     <div class="left-menu-stack">
       <button class="game-btn-rect btn-shop interactive" onclick="openModal('modal-shop')">
         <span>🛒</span><span>Cửa hàng</span>
@@ -366,7 +366,6 @@
       </button>
     </div>
 
-    <!-- Top Right Player List & Egg/Pet Buttons -->
     <div class="top-right-panel">
       <div class="server-plist-box interactive">
         <div class="plist-header" onclick="togglePlayerList()">
@@ -383,7 +382,6 @@
       </div>
     </div>
 
-    <!-- Bottom Left Speed & Cash -->
     <div class="bottom-left-stats">
       <div class="stat-row stat-speed">
         <span>👟</span>
@@ -397,7 +395,6 @@
       </div>
     </div>
 
-    <!-- Bottom Center Hotbar -->
     <div class="hotbar">
       <div class="slot-box active interactive" id="slot-1" onclick="selectSlot(1)">
         <span class="slot-key">1</span>
@@ -410,7 +407,6 @@
       </div>
     </div>
 
-    <!-- Bottom Right Jump, ShiftLock & Reset Timer -->
     <div class="bottom-right-controls">
       <div class="reset-timer-pill">
         <span>🥚🔄</span>
@@ -422,14 +418,12 @@
       </div>
     </div>
 
-    <!-- Context Action Button -->
     <button id="context-action-btn" class="interactive" onclick="triggerContextAction()">Nhặt Trứng</button>
 
-    <!-- Dynamic Joystick -->
+    <!-- Single-corner Joystick -->
     <div id="joystick-zone"></div>
     <div id="joy-base"><div id="joy-knob"></div></div>
 
-    <!-- Chat Drawer -->
     <div id="chat-drawer" class="interactive">
       <div style="padding:6px 10px;background:#0f172a;font-weight:800;font-size:12px;display:flex;justify-content:space-between;">
         <span>💬 Chat Server</span>
@@ -442,11 +436,9 @@
       </div>
     </div>
 
-    <!-- Toasts -->
     <div id="toast-box"></div>
   </div>
 
-  <!-- HATCH ANIMATION OVERLAY -->
   <div id="hatch-overlay">
     <div class="hatch-orb" id="hatch-orb"></div>
     <div id="hatch-status-text" style="font-size:22px;font-weight:900;">Đang đập vỏ trứng...</div>
@@ -454,7 +446,6 @@
     <button class="action-btn gold" id="hatch-done-btn" style="width:180px;margin-top:18px;display:none;" onclick="closeHatchOverlay()">NHẬN PET</button>
   </div>
 
-  <!-- MODAL: SERVERS (27 SERVERS, MAX 15, ADMIN BYPASS) -->
   <div class="modal-backdrop" id="modal-servers">
     <div class="modal-card">
       <div class="modal-head">
@@ -465,7 +456,6 @@
     </div>
   </div>
 
-  <!-- MODAL: SHOP -->
   <div class="modal-backdrop" id="modal-shop">
     <div class="modal-card">
       <div class="modal-head">
@@ -476,7 +466,6 @@
     </div>
   </div>
 
-  <!-- MODAL: EGGS & INCUBATOR -->
   <div class="modal-backdrop" id="modal-eggs">
     <div class="modal-card">
       <div class="modal-head">
@@ -487,7 +476,6 @@
     </div>
   </div>
 
-  <!-- MODAL: PETS -->
   <div class="modal-backdrop" id="modal-pets">
     <div class="modal-card">
       <div class="modal-head">
@@ -498,7 +486,6 @@
     </div>
   </div>
 
-  <!-- MODAL: INDEX -->
   <div class="modal-backdrop" id="modal-index">
     <div class="modal-card">
       <div class="modal-head">
@@ -509,7 +496,6 @@
     </div>
   </div>
 
-  <!-- MODAL: PROFILE -->
   <div class="modal-backdrop" id="modal-profile">
     <div class="modal-card">
       <div class="modal-head">
@@ -520,7 +506,6 @@
     </div>
   </div>
 
-  <!-- MODAL: ADMIN PANEL (ONLY VISIBLE TO ADMIN) -->
   <div class="modal-backdrop" id="modal-admin">
     <div class="modal-card" style="max-width:620px;border-color:#f43f5e;">
       <div class="modal-head" style="background:#4c0519;">
@@ -532,11 +517,8 @@
   </div>
 
 <script>
-/* ============================================================================
-   1. CONFIGURATION & CLOUD DATABASE (SUPABASE + PERSISTENT FALLBACK)
-   ============================================================================ */
-const SUPABASE_URL = ""; // Dán Supabase Project URL của bạn vào đây (nếu dùng)
-const SUPABASE_KEY = ""; // Dán Supabase Anon Key của bạn vào đây (nếu dùng)
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";
 const sb = (SUPABASE_URL && SUPABASE_KEY && window.supabase)
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
   : null;
@@ -550,31 +532,28 @@ const ADMIN_CRED = {
 const TOTAL_SERVERS = 27;
 const MAX_PLAYERS_PER_SERVER = 15;
 
-/* ============================================================================
-   2. GAME DATA DEFINITIONS (EGGS, SIZES, MUTATIONS, ZONES, PETS)
-   ============================================================================ */
 const EGG_TIERS = [
-  { id: "common",    name: "Trứng Thường",     rarity: "Common",    color: 0xe2e8f0, hex: "#e2e8f0", hatchSec: 12,  baseIncome: 4,    petName: "Gà Con Khối",      weight: 42 },
-  { id: "uncommon",  name: "Trứng Lục Bảo",    rarity: "Uncommon",  color: 0x4ade80, hex: "#4ade80", hatchSec: 25,  baseIncome: 14,   petName: "Ếch Xanh",         weight: 26 },
-  { id: "rare",      name: "Trứng Lam Ngọc",   rarity: "Rare",      color: 0x38bdf8, hex: "#38bdf8", hatchSec: 45,  baseIncome: 45,   petName: "Sói Băng",         weight: 16 },
-  { id: "epic",      name: "Trứng Tử Tinh",    rarity: "Epic",      color: 0xc084fc, hex: "#c084fc", hatchSec: 80,  baseIncome: 150,  petName: "Rồng Tím",         weight: 9  },
-  { id: "legendary", name: "Trứng Hoàng Kim",  rarity: "Legendary", color: 0xfacc15, hex: "#facc15", hatchSec: 140, baseIncome: 520,  petName: "Phượng Hoàng",     weight: 4.5},
-  { id: "mythic",    name: "Trứng Hỏa Ngục",   rarity: "Mythic",    color: 0xf43f5e, hex: "#f43f5e", hatchSec: 220, baseIncome: 1850, petName: "Quỷ Dung Nham",    weight: 1.8},
-  { id: "divine",    name: "Trứng Thần Vũ Trụ",rarity: "Divine",    color: 0x22d3ee, hex: "#22d3ee", hatchSec: 320, baseIncome: 6500, petName: "Thần Rồng Thiên Hà",weight: 0.7}
+  { id: "common",    name: "Trứng Thường",     rarity: "Common",    color: 0xfef9c3, spot: 0x38bdf8, hex: "#fef08a", hatchSec: 12,  baseIncome: 4,    petName: "Gà Con Khối",      weight: 42 },
+  { id: "uncommon",  name: "Trứng Lục Bảo",    rarity: "Uncommon",  color: 0x86efac, spot: 0x15803d, hex: "#4ade80", hatchSec: 25,  baseIncome: 14,   petName: "Ếch Xanh",         weight: 26 },
+  { id: "rare",      name: "Trứng Lam Ngọc",   rarity: "Rare",      color: 0x7dd3fc, spot: 0x1d4ed8, hex: "#38bdf8", hatchSec: 45,  baseIncome: 45,   petName: "Sói Băng",         weight: 16 },
+  { id: "epic",      name: "Trứng Tử Tinh",    rarity: "Epic",      color: 0xd8b4fe, spot: 0x7e22ce, hex: "#c084fc", hatchSec: 80,  baseIncome: 150,  petName: "Rồng Tím",         weight: 9  },
+  { id: "legendary", name: "Trứng Hoàng Kim",  rarity: "Legendary", color: 0xfde047, spot: 0xea580c, hex: "#facc15", hatchSec: 140, baseIncome: 520,  petName: "Phượng Hoàng",     weight: 4.5},
+  { id: "mythic",    name: "Trứng Hỏa Ngục",   rarity: "Mythic",    color: 0xfb7185, spot: 0x991b1b, hex: "#f43f5e", hatchSec: 220, baseIncome: 1850, petName: "Quỷ Dung Nham",    weight: 1.8},
+  { id: "divine",    name: "Trứng Thần Vũ Trụ",rarity: "Divine",    color: 0x67e8f9, spot: 0x6366f1, hex: "#22d3ee", hatchSec: 320, baseIncome: 6500, petName: "Thần Rồng Thiên Hà",weight: 0.7}
 ];
 
 const EGG_SIZES = [
-  { id: "Normal",   label: "Thường",     scale: 1.0, mult: 1.0, weight: 65 },
-  { id: "Large",    label: "Lớn",        scale: 1.32,mult: 1.5, weight: 22 },
-  { id: "Huge",     label: "Khổng Lồ",   scale: 1.72,mult: 2.5, weight: 10 },
-  { id: "Colossal", label: "Siêu Đại",   scale: 2.25,mult: 4.5, weight: 3  }
+  { id: "Normal",   label: "Thường",     scale: 1.0,  mult: 1.0, weight: 65 },
+  { id: "Large",    label: "Lớn",        scale: 1.32, mult: 1.5, weight: 22 },
+  { id: "Huge",     label: "Khổng Lồ",   scale: 1.72, mult: 2.5, weight: 10 },
+  { id: "Colossal", label: "Siêu Đại",   scale: 2.25, mult: 4.5, weight: 3  }
 ];
 
 const MUTATIONS = [
-  { id: "Normal",  label: "",        mult: 1,   weight: 76 },
-  { id: "Silver",  label: "Bạc",     mult: 1.5, weight: 15 },
-  { id: "Golden",  label: "Vàng",    mult: 2.5, weight: 7  },
-  { id: "Rainbow", label: "Cầu Vồng",mult: 5.0, weight: 2  }
+  { id: "Normal",  label: "",         mult: 1,   weight: 76 },
+  { id: "Silver",  label: "Bạc",      mult: 1.5, weight: 15 },
+  { id: "Golden",  label: "Vàng",     mult: 2.5, weight: 7  },
+  { id: "Rainbow", label: "Cầu Vồng", mult: 5.0, weight: 2  }
 ];
 
 const ZONES = [
@@ -588,16 +567,13 @@ const ZONES = [
 ];
 
 const TRAILS = [
-  { id: "none",   name: "Không đường mòn", price: 0,      speedBonus: 0,  color: null },
-  { id: "red",    name: "Vệt Lửa Đỏ",    price: 250,    speedBonus: 4,  color: 0xef4444 },
-  { id: "blue",   name: "Vệt Tia Chớp",  price: 1500,   speedBonus: 10, color: 0x38bdf8 },
-  { id: "gold",   name: "Vệt Hoàng Kim", price: 12000,  speedBonus: 22, color: 0xfacc15 },
-  { id: "cosmic", name: "Vệt Dải Ngân Hà",price: 85000, speedBonus: 45, color: 0xc084fc }
+  { id: "none",   name: "Không đường mòn", price: 0,     speedBonus: 0,  color: null },
+  { id: "red",    name: "Vệt Lửa Đỏ",    price: 250,   speedBonus: 4,  color: 0xef4444 },
+  { id: "blue",   name: "Vệt Tia Chớp",  price: 1500,  speedBonus: 10, color: 0x38bdf8 },
+  { id: "gold",   name: "Vệt Hoàng Kim", price: 12000, speedBonus: 22, color: 0xfacc15 },
+  { id: "cosmic", name: "Vệt Dải Ngân Hà",price: 85000,speedBonus: 45, color: 0xc084fc }
 ];
 
-/* ============================================================================
-   3. GLOBAL STATE & STORAGE ENGINE
-   ============================================================================ */
 let currentUser = null;
 let currentServerId = 1;
 let isPlayerListOpen = true;
@@ -605,15 +581,13 @@ let selectedSlot = 1;
 let shiftLock = false;
 let carryingEgg = null;
 let currentContextAction = null;
-let serverSyncChannel = null;
+let guardHitCooldown = 0;
 
-// Admin server-wide overrides
 let serverConfig = {
-  resetMode: "rng",        // "rng" | "force_high"
+  resetMode: "rng",
   forcedTierId: "divine",
   forcedSizeId: "Colossal",
-  resetRemainingSec: 265,  // 4 phút 25 giây
-  lastResetCycle: 1
+  resetRemainingSec: 265
 };
 
 function getLocalDB() {
@@ -622,7 +596,6 @@ function getLocalDB() {
   if (!db[ADMIN_CRED.username]) {
     db[ADMIN_CRED.username] = createDefaultAccount(ADMIN_CRED.username, ADMIN_CRED.displayName, ADMIN_CRED.password, true);
   }
-  // Luôn đảm bảo quyền Admin & Tích xanh cho TheGiang
   db[ADMIN_CRED.username].is_admin = true;
   db[ADMIN_CRED.username].verified = true;
   db[ADMIN_CRED.username].display_name = ADMIN_CRED.displayName;
@@ -640,7 +613,7 @@ function createDefaultAccount(username, displayName, password, isAdmin = false) 
     display_name: displayName || username,
     password,
     is_admin: isAdmin,
-    verified: isAdmin, // Admin có sẵn tích xanh
+    verified: isAdmin,
     banned_until: 0,
     play_banned: false,
     cash: isAdmin ? 50000 : 0,
@@ -651,7 +624,7 @@ function createDefaultAccount(username, displayName, password, isAdmin = false) 
     owned_trails: ["none", "red"],
     vip: isAdmin,
     eggs_bag: [],
-    incubators: [null, null, null], // 3 ổ ấp trứng
+    incubators: [null, null, null],
     pets: [],
     equipped_pets: [],
     unlocked_index: [],
@@ -688,9 +661,6 @@ function showToast(text) {
   setTimeout(() => el.remove(), 3200);
 }
 
-/* ============================================================================
-   4. AUTHENTICATION & PERMANENT CLOUD SYNC
-   ============================================================================ */
 let authMode = "login";
 function switchAuthTab(mode) {
   authMode = mode;
@@ -709,8 +679,6 @@ async function handleAuthSubmit() {
   if (!u || !p) { err.textContent = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!"; return; }
 
   let db = getLocalDB();
-
-  // Đồng bộ từ Supabase nếu có cấu hình
   if (sb) {
     try {
       const { data } = await sb.from("gtrung_users").select("*").eq("username", u).maybeSingle();
@@ -770,7 +738,6 @@ async function persistAccount(acc = currentUser) {
 
 function loginSuccess(acc) {
   currentUser = acc;
-  // Tính tiền Pet kiếm được trong lúc thoát game (Offline Earnings)
   const incomePerSec = calcTotalIncomePerSec();
   const offlineSec = Math.min(43200, Math.max(0, Math.floor((Date.now() - (acc.last_saved_at || Date.now())) / 1000)));
   if (incomePerSec > 0 && offlineSec > 10) {
@@ -782,9 +749,9 @@ function loginSuccess(acc) {
   }
 
   document.getElementById("auth-screen").style.display = "none";
+  document.getElementById("rotate-notice").classList.add("show-when-ingame");
   document.getElementById("btn-open-admin").style.display = acc.is_admin ? "flex" : "none";
 
-  // Chọn server còn chỗ đầu tiên (hoặc server #1 nếu là Admin)
   const targetServer = findBestInitialServer(acc.is_admin);
   joinServer(targetServer, true);
   updateAllHUD();
@@ -797,18 +764,13 @@ function logoutAccount() {
   location.reload();
 }
 
-/* ============================================================================
-   5. 27 SERVERS SYSTEM & LIVE SERVER SYNC (PRESERVING ROOM STATE)
-   ============================================================================ */
-// Quản lý trạng thái sống của từng server (trứng trên map, bẫy, thời gian reset, danh sách người trong phòng)
 const serverRooms = {};
 
 function getServerRoom(serverId) {
   if (!serverRooms[serverId]) {
-    // Khởi tạo dữ liệu phòng mẫu chân thực + đồng bộ với tab/người chơi thật
     const baseBots = [];
-    const sampleNames = ["Tuidaam", "ChuChe", "MinhPro99", "HuyGamer", "BaoSpeed", "KhangVIP", "NamRoblox", "LinhCute", "DatEgg", "PhucKing"];
-    const botCount = serverId === 1 ? 3 : (serverId % 5);
+    const sampleNames = ["Tuidaam", "ChuChe", "MinhPro99", "HuyGamer", "BaoSpeed", "KhangVIP"];
+    const botCount = serverId === 1 ? 2 : (serverId % 4);
     for (let i = 0; i < botCount; i++) {
       const bName = sampleNames[(serverId + i) % sampleNames.length] + (serverId > 1 ? `_${serverId}` : "");
       baseBots.push({
@@ -839,57 +801,6 @@ function getServerRoom(serverId) {
   return serverRooms[serverId];
 }
 
-function getServerPlayerCount(serverId) {
-  const room = getServerRoom(serverId);
-  // Đếm người thật đang active ở tab khác + bot trong phòng
-  const realActive = getCrossTabActivePlayers(serverId);
-  const merged = [...room.players.filter(p => p.isBot)];
-  realActive.forEach(rp => {
-    if (!merged.some(m => m.username === rp.username)) merged.push(rp);
-  });
-  return merged;
-}
-
-function findBestInitialServer(isAdmin) {
-  if (isAdmin) return 1;
-  for (let i = 1; i <= TOTAL_SERVERS; i++) {
-    if (getServerPlayerCount(i).length < MAX_PLAYERS_PER_SERVER) return i;
-  }
-  return 1;
-}
-
-function joinServer(serverId, isInitial = false) {
-  const playersInTarget = getServerPlayerCount(serverId);
-  const nonAdminCount = playersInTarget.filter(p => !p.is_admin).length;
-
-  // Giới hạn 15 người thường/server; Admin luôn vào được kể cả khi đủ 15/15
-  if (!currentUser.is_admin && nonAdminCount >= MAX_PLAYERS_PER_SERVER && serverId !== currentServerId) {
-    showToast(`⛔ Server #${String(serverId).padStart(2, "0")} đã đầy (15/15)!`);
-    return;
-  }
-
-  // Rời phòng cũ nếu đang chuyển server
-  if (!isInitial && currentServerId !== serverId) {
-    removeCrossTabPresence(currentServerId, currentUser.username);
-    persistAccount();
-  }
-
-  currentServerId = serverId;
-  const room = getServerRoom(serverId);
-
-  // Đồng bộ toàn bộ trạng thái sống của phòng mới (giữ nguyên toàn bộ tiến trình người khác đã cày)
-  syncLivePresence();
-  rebuildRoom3DEntities(room);
-  renderChatMessages();
-  updateAllHUD();
-  closeModal("modal-servers");
-
-  if (!isInitial) {
-    showToast(`🌐 Đã chuyển sang Server #${String(serverId).padStart(2, "0")}!`);
-  }
-}
-
-// Đồng bộ trạng thái trực tuyến giữa các tab / phiên mở cùng trình duyệt & Supabase Realtime
 function getCrossTabActivePlayers(serverId) {
   const raw = localStorage.getItem("gtrung_presence_v1");
   const all = raw ? JSON.parse(raw) : {};
@@ -932,9 +843,51 @@ function syncLivePresence() {
   localStorage.setItem("gtrung_presence_v1", JSON.stringify(all));
 }
 
-/* ============================================================================
-   6. EGG GENERATION, RNG RESET, INCUBATOR & HATCHING SYSTEM
-   ============================================================================ */
+function getServerPlayerCount(serverId) {
+  const room = getServerRoom(serverId);
+  const realActive = getCrossTabActivePlayers(serverId);
+  const merged = [...room.players.filter(p => p.isBot)];
+  realActive.forEach(rp => {
+    if (!merged.some(m => m.username === rp.username)) merged.push(rp);
+  });
+  return merged;
+}
+
+function findBestInitialServer(isAdmin) {
+  if (isAdmin) return 1;
+  for (let i = 1; i <= TOTAL_SERVERS; i++) {
+    if (getServerPlayerCount(i).length < MAX_PLAYERS_PER_SERVER) return i;
+  }
+  return 1;
+}
+
+function joinServer(serverId, isInitial = false) {
+  const playersInTarget = getServerPlayerCount(serverId);
+  const nonAdminCount = playersInTarget.filter(p => !p.is_admin).length;
+
+  if (!currentUser.is_admin && nonAdminCount >= MAX_PLAYERS_PER_SERVER && serverId !== currentServerId) {
+    showToast(`⛔ Server #${String(serverId).padStart(2, "0")} đã đầy (15/15)!`);
+    return;
+  }
+
+  if (!isInitial && currentServerId !== serverId) {
+    removeCrossTabPresence(currentServerId, currentUser.username);
+    persistAccount();
+  }
+
+  currentServerId = serverId;
+  const room = getServerRoom(serverId);
+  syncLivePresence();
+  rebuildRoom3DEntities(room);
+  renderChatMessages();
+  updateAllHUD();
+  closeModal("modal-servers");
+
+  if (!isInitial) {
+    showToast(`🌐 Đã chuyển sang Server #${String(serverId).padStart(2, "0")}!`);
+  }
+}
+
 function weightedPick(list) {
   const total = list.reduce((s, it) => s + it.weight, 0);
   let r = Math.random() * total;
@@ -949,8 +902,8 @@ function generateMapEggsForServer(serverId, mode = "rng") {
   const eggs = [];
   let idxCounter = 1;
   ZONES.forEach((zone, zIdx) => {
-    if (zIdx === 0) return; // Khu an toàn không spawn trứng hoang
-    const countPerZone = 5;
+    if (zIdx === 0) return;
+    const countPerZone = 4;
     for (let i = 0; i < countPerZone; i++) {
       let tier;
       let size;
@@ -958,7 +911,6 @@ function generateMapEggsForServer(serverId, mode = "rng") {
         tier = EGG_TIERS.find(t => t.id === serverConfig.forcedTierId) || EGG_TIERS[6];
         size = EGG_SIZES.find(s => s.id === serverConfig.forcedSizeId) || EGG_SIZES[3];
       } else {
-        // Hên xui chuẩn game: phần lớn theo vùng, thỉnh thoảng lọt trứng cực hiếm
         const luckyRoll = Math.random();
         if (luckyRoll < 0.04) {
           tier = EGG_TIERS[Math.min(EGG_TIERS.length - 1, zIdx + 1)];
@@ -969,12 +921,15 @@ function generateMapEggsForServer(serverId, mode = "rng") {
         size = weightedPick(EGG_SIZES);
       }
       const mutation = weightedPick(MUTATIONS);
+      const ex = -14 + i * 9.3 + (Math.random() - 0.5) * 2.5;
+      const ez = zone.zStart + 16 + Math.random() * (zone.zEnd - zone.zStart - 30);
       eggs.push({
         uid: `egg_${serverId}_${Date.now()}_${idxCounter++}`,
         tierId: tier.id,
         name: tier.name,
         rarity: tier.rarity,
         color: tier.color,
+        spot: tier.spot,
         hex: tier.hex,
         hatchSec: tier.hatchSec,
         baseIncome: tier.baseIncome,
@@ -986,8 +941,11 @@ function generateMapEggsForServer(serverId, mode = "rng") {
         mutationId: mutation.id,
         mutationLabel: mutation.label,
         mutMult: mutation.mult,
-        x: (Math.random() - 0.5) * 34,
-        z: zone.zStart + 12 + Math.random() * (zone.zEnd - zone.zStart - 24)
+        x: ex,
+        z: ez,
+        guardX: ex + 2.4,
+        guardZ: ez + 2.4,
+        guardChasing: false
       });
     }
   });
@@ -1024,7 +982,6 @@ function hatchIncubatorSlot(slotIdx) {
   isHatchingLock = true;
   currentUser.incubators[slotIdx] = null;
 
-  // Tạo Pet thật với chỉ số $/giây chuẩn
   const incomePerSec = Math.max(1, Math.round(egg.baseIncome * egg.sizeMult * egg.mutMult));
   const newPet = {
     uid: `pet_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -1042,7 +999,6 @@ function hatchIncubatorSlot(slotIdx) {
   if (!currentUser.unlocked_index.includes(egg.tierId)) {
     currentUser.unlocked_index.push(egg.tierId);
   }
-  // Tự động lắp vào chuồng Pet nếu còn chỗ (tối đa 6 ô chuồng)
   if (currentUser.equipped_pets.length < 6) {
     currentUser.equipped_pets.push(newPet.uid);
   }
@@ -1051,7 +1007,6 @@ function hatchIncubatorSlot(slotIdx) {
   rebuildBasePets3D();
   updateAllHUD();
 
-  // Hiệu ứng 3D mở trứng trên màn hình
   const overlay = document.getElementById("hatch-overlay");
   const orb = document.getElementById("hatch-orb");
   const st = document.getElementById("hatch-status-text");
@@ -1089,9 +1044,6 @@ function calcTotalIncomePerSec() {
   return Math.floor(total);
 }
 
-/* ============================================================================
-   7. THREE.JS 3D ENGINE (ROBLOX MALE AVATAR, FENCES, TREADMILL, CAMERA)
-   ============================================================================ */
 const canvas = document.getElementById("game-canvas");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -1104,7 +1056,6 @@ scene.fog = new THREE.Fog(0x38bdf8, 95, 310);
 
 const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 450);
 
-// Lights
 const hemiLight = new THREE.HemisphereLight(0xffffff, 0x3f6212, 0.95);
 scene.add(hemiLight);
 const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
@@ -1112,7 +1063,6 @@ dirLight.position.set(45, 90, 35);
 dirLight.castShadow = true;
 scene.add(dirLight);
 
-// Stud Texture Generator (Roblox classic studs)
 function makeStudTexture(hexColor) {
   const c = document.createElement("canvas");
   c.width = 128; c.height = 128;
@@ -1133,13 +1083,11 @@ function makeStudTexture(hexColor) {
   return tex;
 }
 
-// Build Map Zones + Side Walls & Fences (Hàng rào & Tường thành 2 bên ngăn cách)
 const MAP_HALF_WIDTH = 24;
 ZONES.forEach((zone) => {
   const len = zone.zEnd - zone.zStart;
   const centerZ = (zone.zStart + zone.zEnd) / 2;
 
-  // Ground
   const gTex = makeStudTexture(zone.ground);
   gTex.repeat.set(16, Math.max(4, Math.floor(len / 3)));
   const ground = new THREE.Mesh(
@@ -1150,7 +1098,6 @@ ZONES.forEach((zone) => {
   ground.receiveShadow = true;
   scene.add(ground);
 
-  // Two-Side High Stud Walls + Wooden/Metal Fence Rails
   const wTex = makeStudTexture(zone.wall);
   wTex.repeat.set(Math.max(4, Math.floor(len / 4)), 4);
   const wallMat = new THREE.MeshLambertMaterial({ map: wTex });
@@ -1161,7 +1108,6 @@ ZONES.forEach((zone) => {
     wall.position.set(side * (MAP_HALF_WIDTH + 2), 6.5, centerZ);
     scene.add(wall);
 
-    // Hàng rào ngăn cách chạy dọc sát chân tường hai bên
     const railTop = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, len), fenceMat);
     railTop.position.set(side * (MAP_HALF_WIDTH - 0.5), 1.6, centerZ);
     scene.add(railTop);
@@ -1178,9 +1124,7 @@ ZONES.forEach((zone) => {
   });
 });
 
-// Safe Zone Structures: Trail Shop, Free Chest, Treadmill, Incubators, Pet Pen
 function createBaseStructures() {
-  // 1. Cửa Hàng Đường Mòn (bên phải khu an toàn)
   const stall = new THREE.Group();
   const baseBox = new THREE.Mesh(new THREE.BoxGeometry(6, 2.2, 4), new THREE.MeshLambertMaterial({ color: 0x92400e }));
   baseBox.position.y = 1.1;
@@ -1205,12 +1149,10 @@ function createBaseStructures() {
   stall.position.set(12, 0, 12);
   scene.add(stall);
 
-  // 2. Rương Miễn Phí (gần cửa hàng đường mòn)
   const chest = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.4, 2.4), new THREE.MeshLambertMaterial({ color: 0xf59e0b }));
   chest.position.set(17, 1.2, 18);
   scene.add(chest);
 
-  // 3. Máy Chạy Bộ (Treadmill) bên trái khu an toàn
   const tmGroup = new THREE.Group();
   const frame = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.5, 6.2), new THREE.MeshLambertMaterial({ color: 0x1e293b }));
   frame.position.y = 0.25;
@@ -1224,7 +1166,6 @@ function createBaseStructures() {
   tmGroup.position.set(-12, 0, 6);
   scene.add(tmGroup);
 
-  // 4. 3 Ổ Ấp Trứng (Incubator Pads)
   for (let i = 0; i < 3; i++) {
     const pad = new THREE.Mesh(
       new THREE.CylinderGeometry(1.7, 1.9, 0.4, 20),
@@ -1236,9 +1177,6 @@ function createBaseStructures() {
 }
 createBaseStructures();
 
-/* ============================================================================
-   8. ROBLOX MALE CHARACTER BUILDER (BACON HAIR + NAMETAG + VERIFIED BADGE)
-   ============================================================================ */
 function makeNameSprite(acc) {
   const c = document.createElement("canvas");
   c.width = 512; c.height = 128;
@@ -1284,7 +1222,6 @@ function buildRobloxMaleAvatar(acc) {
   const shoeMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc });
   const hairMat = new THREE.MeshLambertMaterial({ color: 0x78350f });
 
-  // Legs
   const leftLeg = new THREE.Group();
   const lLegMesh = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.3, 0.55), pantsMat);
   lLegMesh.position.y = -0.65;
@@ -1303,12 +1240,10 @@ function buildRobloxMaleAvatar(acc) {
   rightLeg.position.set(0.32, 1.4, 0);
   root.add(rightLeg);
 
-  // Torso (Black shirt + white collar detail)
   const torso = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.35, 0.65), shirtMat);
   torso.position.y = 2.08;
   root.add(torso);
 
-  // Arms
   const leftArm = new THREE.Group();
   const lSleeve = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.45, 0.52), shirtMat);
   lSleeve.position.y = -0.22;
@@ -1323,7 +1258,6 @@ function buildRobloxMaleAvatar(acc) {
   rSleeve.position.y = -0.22;
   const rArmMesh = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.9, 0.48), skinMat);
   rArmMesh.position.y = -0.82;
-  // Baseball bat in right hand
   const bat = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.06, 1.7, 10), new THREE.MeshLambertMaterial({ color: 0xb45309 }));
   bat.position.set(0, -1.2, 0.55);
   bat.rotation.x = Math.PI / 2.4;
@@ -1331,7 +1265,6 @@ function buildRobloxMaleAvatar(acc) {
   rightArm.position.set(0.92, 2.7, 0);
   root.add(rightArm);
 
-  // Head + Classic Roblox Bacon Hair
   const head = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.95, 0.95), skinMat);
   head.position.y = 3.28;
   root.add(head);
@@ -1346,7 +1279,6 @@ function buildRobloxMaleAvatar(acc) {
     root.add(spike);
   }
 
-  // Carried Egg Mesh (hidden until holding an egg)
   const heldEgg = new THREE.Mesh(
     new THREE.SphereGeometry(0.75, 18, 18),
     new THREE.MeshLambertMaterial({ color: 0xfacc15 })
@@ -1356,11 +1288,27 @@ function buildRobloxMaleAvatar(acc) {
   heldEgg.visible = false;
   root.add(heldEgg);
 
-  // Nametag + Verified Badge
   const nameTag = makeNameSprite(acc);
   root.add(nameTag);
 
   return { root, leftLeg, rightLeg, leftArm, rightArm, bat, heldEgg, nameTag };
+}
+
+function buildGuardMesh(colorHex) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.6, 0.8), new THREE.MeshLambertMaterial({ color: 0x334155 }));
+  body.position.y = 1.4;
+  const head = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.05, 1.05), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
+  head.position.y = 2.75;
+  const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.12), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+  eyeL.position.set(-0.24, 2.8, 0.54);
+  const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.12), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+  eyeR.position.set(0.24, 2.8, 0.54);
+  const club = new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.6, 0.32), new THREE.MeshLambertMaterial({ color: colorHex || 0xf59e0b }));
+  club.position.set(0.85, 1.6, 0.45);
+  club.rotation.x = 0.5;
+  g.add(body, head, eyeL, eyeR, club);
+  return g;
 }
 
 let playerAvatar = null;
@@ -1371,11 +1319,8 @@ let playerYaw = 0;
 let onTreadmill = false;
 let treadmillTickAcc = 0;
 
-/* ============================================================================
-   9. 3D SCENE ENTITIES (EGGS ON MAP, OTHER PLAYERS, BASE PETS, TRAPS, TRAILS)
-   ============================================================================ */
 const mapEggMeshes = new Map();
-const otherPlayerMeshes = new Map();
+const guardMeshes = new Map();
 const basePetGroup = new THREE.Group();
 scene.add(basePetGroup);
 const trailParticles = [];
@@ -1383,31 +1328,80 @@ const trailParticles = [];
 function rebuildRoom3DEntities(room) {
   mapEggMeshes.forEach(m => scene.remove(m));
   mapEggMeshes.clear();
+  guardMeshes.forEach(m => scene.remove(m));
+  guardMeshes.clear();
 
   room.mapEggs.forEach(egg => {
     const g = new THREE.Group();
+
+    // Ổ trứng (Egg Nest) dưới chân quả trứng
+    const nestOuter = new THREE.Mesh(
+      new THREE.TorusGeometry(1.15 * egg.scale, 0.22 * egg.scale, 10, 20),
+      new THREE.MeshLambertMaterial({ color: 0x92400e })
+    );
+    nestOuter.rotation.x = Math.PI / 2;
+    nestOuter.position.y = 0.18;
+    const nestInner = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.05 * egg.scale, 1.15 * egg.scale, 0.22, 18),
+      new THREE.MeshLambertMaterial({ color: 0xfbbf24 })
+    );
+    nestInner.position.y = 0.1;
+    g.add(nestOuter, nestInner);
+
+    // Quả trứng có chấm hoa văn & vòng sáng hiệu ứng
+    const eggSpin = new THREE.Group();
     const body = new THREE.Mesh(
-      new THREE.SphereGeometry(0.85 * egg.scale, 18, 18),
+      new THREE.SphereGeometry(0.85 * egg.scale, 20, 20),
       new THREE.MeshLambertMaterial({ color: egg.color })
     );
-    body.scale.set(0.84, 1.22, 0.84);
-    body.position.y = 1.05 * egg.scale;
-    g.add(body);
+    body.scale.set(0.84, 1.24, 0.84);
+    body.position.y = 1.15 * egg.scale;
+    eggSpin.add(body);
 
-    // Light pillar for Rare+ eggs
-    if (egg.rarity !== "Common") {
-      const beam = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.35 * egg.scale, 0.65 * egg.scale, 10, 12, 1, true),
-        new THREE.MeshBasicMaterial({ color: egg.color, transparent: true, opacity: 0.25, side: THREE.DoubleSide })
+    // Chấm hoa văn nổi trên vỏ trứng giống game
+    for (let k = 0; k < 4; k++) {
+      const ang = (k / 4) * Math.PI * 2;
+      const spot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.18 * egg.scale, 10, 10),
+        new THREE.MeshBasicMaterial({ color: egg.spot })
       );
-      beam.position.y = 5;
-      g.add(beam);
+      spot.position.set(
+        Math.cos(ang) * 0.68 * egg.scale,
+        (1.05 + (k % 2) * 0.28) * egg.scale,
+        Math.sin(ang) * 0.68 * egg.scale
+      );
+      eggSpin.add(spot);
     }
 
+    // Vòng hào quang xoay quanh trứng
+    const auraRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.25 * egg.scale, 0.06, 8, 24),
+      new THREE.MeshBasicMaterial({ color: egg.color })
+    );
+    auraRing.position.y = 1.2 * egg.scale;
+    auraRing.rotation.x = Math.PI / 3;
+    eggSpin.add(auraRing);
+
+    if (egg.rarity !== "Common") {
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32 * egg.scale, 0.72 * egg.scale, 11, 14, 1, true),
+        new THREE.MeshBasicMaterial({ color: egg.color, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+      );
+      beam.position.y = 5.5;
+      eggSpin.add(beam);
+    }
+
+    g.add(eggSpin);
     g.position.set(egg.x, 0, egg.z);
-    g.userData = { egg };
+    g.userData = { egg, eggSpin };
     scene.add(g);
     mapEggMeshes.set(egg.uid, g);
+
+    // Con canh gác đi tuần & đuổi đánh quanh ổ trứng
+    const guard = buildGuardMesh(egg.color);
+    guard.position.set(egg.guardX, 0, egg.guardZ);
+    scene.add(guard);
+    guardMeshes.set(egg.uid, guard);
   });
 }
 
@@ -1426,9 +1420,6 @@ function rebuildBasePets3D() {
   });
 }
 
-/* ============================================================================
-   10. MULTI-TOUCH CONTROLS: JOYSTICK + 360° CAMERA ORBIT + PINCH ZOOM + JUMP
-   ============================================================================ */
 let joyPointerId = null;
 let joyOrigin = { x: 0, y: 0 };
 let joyVector = { x: 0, y: 0 };
@@ -1438,6 +1429,7 @@ const joyBase = document.getElementById("joy-base");
 const joyKnob = document.getElementById("joy-knob");
 
 joyZone.addEventListener("pointerdown", (e) => {
+  e.stopPropagation();
   if (joyPointerId !== null) return;
   joyPointerId = e.pointerId;
   joyZone.setPointerCapture(e.pointerId);
@@ -1472,7 +1464,6 @@ function releaseJoystick(e) {
 joyZone.addEventListener("pointerup", releaseJoystick);
 joyZone.addEventListener("pointercancel", releaseJoystick);
 
-// Camera 360 Orbit & Pinch Zoom (Touch + Mouse)
 let camYaw = Math.PI;
 let camPitch = 0.36;
 let camDist = 11.5;
@@ -1518,7 +1509,6 @@ canvas.addEventListener("wheel", (e) => {
   camDist = Math.max(4.5, Math.min(28, camDist + e.deltaY * 0.01));
 }, { passive: true });
 
-// Jump Button
 document.getElementById("btn-jump").addEventListener("pointerdown", (e) => {
   e.stopPropagation();
   if (isGrounded) {
@@ -1546,15 +1536,6 @@ let batSwingTimer = 0;
 canvas.addEventListener("click", () => {
   if (selectedSlot === 1 && !carryingEgg) {
     batSwingTimer = 0.28;
-    // Kiểm tra đánh trúng người chơi khác trong tầm 4.2m để hất văng & làm rớt trứng
-    const room = getServerRoom(currentServerId);
-    room.players.forEach(p => {
-      if (p.username === currentUser.username) return;
-      if (Math.hypot(p.x - playerPos.x, p.z - playerPos.z) < 4.5) {
-        p.z += 6;
-        showToast(`🏏 Bạn đã đánh trúng ${p.display_name}!`);
-      }
-    });
   }
 });
 
@@ -1577,15 +1558,11 @@ function useBearTrap() {
   showToast(`🪤 Đã đặt Bẫy gấu! (Còn x${currentUser.traps})`);
 }
 
-/* ============================================================================
-   11. CONTEXT INTERACTIONS (PICK EGG, DEPOSIT BASE, TREADMILL, TRAIL SHOP)
-   ============================================================================ */
 function checkProximityInteractions() {
   if (!currentUser) return;
   const btn = document.getElementById("context-action-btn");
   currentContextAction = null;
 
-  // 1. Đang ôm trứng và chạy về Khu An Toàn (z < 18) -> Cất vào kho trứng
   if (carryingEgg && playerPos.z < 18) {
     currentContextAction = { type: "deposit_egg" };
     btn.textContent = `📥 Cất ${carryingEgg.name} vào Kho!`;
@@ -1593,10 +1570,9 @@ function checkProximityInteractions() {
     return;
   }
 
-  // 2. Đứng gần trứng trên map
   if (!carryingEgg) {
     for (const [uid, mesh] of mapEggMeshes.entries()) {
-      if (Math.hypot(mesh.position.x - playerPos.x, mesh.position.z - playerPos.z) < 3.4) {
+      if (Math.hypot(mesh.position.x - playerPos.x, mesh.position.z - playerPos.z) < 3.6) {
         const egg = mesh.userData.egg;
         currentContextAction = { type: "pick_egg", egg };
         btn.textContent = `🥚 Lấy ${egg.name} (${egg.sizeLabel})`;
@@ -1606,7 +1582,6 @@ function checkProximityInteractions() {
     }
   }
 
-  // 3. Đứng gần Ổ ấp trứng (x ~ -10.5, z ~ -8)
   if (Math.hypot(playerPos.x - (-10.5), playerPos.z - (-8)) < 4.5) {
     const readyIdx = currentUser.incubators.findIndex(e => e && (Date.now() >= e.endAt || currentUser.is_admin));
     if (readyIdx !== -1) {
@@ -1617,7 +1592,6 @@ function checkProximityInteractions() {
     }
   }
 
-  // 4. Đứng gần Cửa Hàng Đường Mòn (x ~ 12, z ~ 12)
   if (Math.hypot(playerPos.x - 12, playerPos.z - 12) < 4.5) {
     currentContextAction = { type: "open_shop" };
     btn.textContent = "🛒 Mở Cửa Hàng Đường Mòn";
@@ -1625,7 +1599,6 @@ function checkProximityInteractions() {
     return;
   }
 
-  // 5. Đứng gần Rương Miễn Phí (x ~ 17, z ~ 18)
   if (Math.hypot(playerPos.x - 17, playerPos.z - 18) < 4.0) {
     currentContextAction = { type: "free_chest" };
     btn.textContent = "🎁 Nhận Rương Miễn Phí";
@@ -1649,7 +1622,7 @@ function triggerContextAction() {
       playerAvatar.heldEgg.material.color.setHex(egg.color);
       playerAvatar.heldEgg.visible = true;
     }
-    showToast(`🏃 Đã lấy ${egg.name}! Chạy về Khu An Toàn ngay!`);
+    showToast(`🚨 Bạn đã nhấc ${egg.name} khỏi ổ! Con canh gác đang đuổi theo!`);
   } else if (currentContextAction.type === "deposit_egg") {
     currentUser.eggs_bag.push(carryingEgg);
     showToast(`✅ Đã cất ${carryingEgg.name} vào túi trứng!`);
@@ -1662,7 +1635,7 @@ function triggerContextAction() {
   } else if (currentContextAction.type === "open_shop") {
     openModal("modal-shop");
   } else if (currentContextAction.type === "free_chest") {
-    const cooldown = 180000; // 3 phút
+    const cooldown = 180000;
     if (Date.now() - currentUser.last_free_chest < cooldown) {
       const wait = Math.ceil((cooldown - (Date.now() - currentUser.last_free_chest)) / 1000);
       showToast(`⏳ Chờ ${wait} giây nữa để mở Rương Miễn Phí!`);
@@ -1678,9 +1651,6 @@ function triggerContextAction() {
   }
 }
 
-/* ============================================================================
-   12. UI MODALS RENDERERS (SERVERS, SHOP, EGGS, PETS, INDEX, PROFILE, ADMIN)
-   ============================================================================ */
 function openModal(id) {
   if (id === "modal-servers") renderServersModal();
   if (id === "modal-shop") renderShopModal();
@@ -1847,7 +1817,7 @@ function renderEggsModal() {
   });
   html += `</div><div style="font-weight:900;margin-bottom:8px;">🎒 Túi Trứng Đang Giữ (${currentUser.eggs_bag.length})</div>`;
   if (!currentUser.eggs_bag.length) {
-    html += `<div style="color:#94a3b8;">Chưa có trứng trong túi. Hãy chạy ra bản đồ lấy trứng và mang về Khu An Toàn!</div>`;
+    html += `<div style="color:#94a3b8;">Chưa có trứng trong túi. Hãy chạy ra bản đồ lấy trứng khỏi ổ và mang về Khu An Toàn!</div>`;
   } else {
     html += `<div class="grid-cards">`;
     currentUser.eggs_bag.forEach((egg, i) => {
@@ -1926,9 +1896,6 @@ function renderProfileModal() {
   `;
 }
 
-/* ============================================================================
-   13. ADMIN CONTROL PANEL (ONLY VISIBLE TO ADMIN: TheGiang)
-   ============================================================================ */
 function renderAdminModal() {
   const db = getLocalDB();
   const allAccounts = Object.values(db);
@@ -2036,7 +2003,7 @@ function adminApplyEggReset() {
   const room = getServerRoom(currentServerId);
   room.mapEggs = generateMapEggsForServer(currentServerId, serverConfig.resetMode);
   rebuildRoom3DEntities(room);
-  showToast("🔄 Admin đã reset toàn bộ trứng trên bản đồ!");
+  showToast("🔄 Admin đã reset toàn bộ trứng & con canh gác trên bản đồ!");
 }
 
 function adminInstantHatchAll() {
@@ -2100,9 +2067,6 @@ function refreshPlayerNametag() {
   playerAvatar.root.add(playerAvatar.nameTag);
 }
 
-/* ============================================================================
-   14. HUD & REAL-TIME TIMERS (CASH/SEC, TREADMILL SPEED, EGG RESET, AUTO-SAVE)
-   ============================================================================ */
 function updateAllHUD() {
   if (!currentUser) return;
   document.getElementById("hud-player-name").innerHTML = renderUsernameWithBadge(currentUser);
@@ -2111,11 +2075,9 @@ function updateAllHUD() {
   document.getElementById("hud-income").textContent = `(+${formatMoney(calcTotalIncomePerSec())}/giây)`;
   document.getElementById("trap-count").textContent = `x${currentUser.traps}`;
 
-  // Ready egg badge
   const hasReadyEgg = currentUser.incubators.some(e => e && (Date.now() >= e.endAt || currentUser.is_admin));
   document.getElementById("egg-ready-badge").style.display = hasReadyEgg ? "flex" : "none";
 
-  // Server & Player List Top Right
   const plist = getServerPlayerCount(currentServerId);
   const countStr = `${plist.length}/${MAX_PLAYERS_PER_SERVER}`;
   document.getElementById("hud-server-label").textContent = `Server #${String(currentServerId).padStart(2, "0")} (${countStr})`;
@@ -2130,30 +2092,26 @@ function updateAllHUD() {
   `).join("");
 }
 
-// 1-second loop: Pet Cash/sec, Egg Reset Countdown, Presence Sync
 setInterval(() => {
   if (!currentUser) return;
 
-  // 1. Cộng tiền mỗi giây chuẩn game chính
   const inc = calcTotalIncomePerSec();
   if (inc > 0) {
     currentUser.cash += inc;
   }
 
-  // 2. Đồng hồ reset trứng
   serverConfig.resetRemainingSec -= 1;
   if (serverConfig.resetRemainingSec <= 0) {
     serverConfig.resetRemainingSec = 265;
     const room = getServerRoom(currentServerId);
     room.mapEggs = generateMapEggsForServer(currentServerId, serverConfig.resetMode);
     rebuildRoom3DEntities(room);
-    showToast("🔄 Đàn trứng trên bản đồ vừa được làm mới!");
+    showToast("🔄 Đàn trứng và con canh gác vừa được làm mới!");
   }
   const m = Math.floor(serverConfig.resetRemainingSec / 60);
   const s = serverConfig.resetRemainingSec % 60;
   document.getElementById("hud-reset-timer").textContent = `trong ${m} phút ${s} giây`;
 
-  // 3. Kiểm tra tài khoản có bị Admin khóa từ tab khác không
   const latestDB = getLocalDB();
   if (latestDB[currentUser.username]) {
     const fresh = latestDB[currentUser.username];
@@ -2176,14 +2134,10 @@ setInterval(() => {
   updateAllHUD();
 }, 1000);
 
-// Auto-save every 6s & on page exit
 setInterval(() => { if (currentUser) persistAccount(); }, 6000);
 window.addEventListener("beforeunload", () => { if (currentUser) persistAccount(); });
 document.addEventListener("visibilitychange", () => { if (document.hidden && currentUser) persistAccount(); });
 
-/* ============================================================================
-   15. MAIN 60FPS ANIMATION & PHYSICS LOOP
-   ============================================================================ */
 let prevTime = performance.now();
 let walkCycle = 0;
 
@@ -2191,6 +2145,7 @@ function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - prevTime) / 1000);
   prevTime = now;
+  if (guardHitCooldown > 0) guardHitCooldown -= dt;
 
   if (currentUser && !playerAvatar) {
     playerAvatar = buildRobloxMaleAvatar(currentUser);
@@ -2203,7 +2158,6 @@ function animate(now) {
     const totalSpeed = currentUser.speed + (trailObj ? trailObj.speedBonus : 0);
     const moveUnitsPerSec = 10 + Math.sqrt(totalSpeed) * 2.4;
 
-    // Movement relative to camera yaw
     const moveMag = Math.hypot(joyVector.x, joyVector.y);
     if (moveMag > 0.08) {
       onTreadmill = false;
@@ -2223,7 +2177,6 @@ function animate(now) {
         playerYaw = Math.atan2(dirX, dirZ);
       }
 
-      // Spawn trail particles
       if (trailObj && trailObj.color && Math.random() < 0.65) {
         const p = new THREE.Mesh(
           new THREE.BoxGeometry(0.35, 0.35, 0.35),
@@ -2239,7 +2192,6 @@ function animate(now) {
       playerYaw = camYaw + Math.PI;
     }
 
-    // Check Treadmill zone (x in [-13.6, -10.4], z in [3, 9])
     if (Math.abs(playerPos.x - (-12)) < 1.7 && Math.abs(playerPos.z - 6) < 3.1 && isGrounded && moveMag <= 0.08) {
       onTreadmill = true;
       treadmillTickAcc += dt;
@@ -2253,7 +2205,6 @@ function animate(now) {
       onTreadmill = false;
     }
 
-    // Gravity & Jump
     if (!isGrounded) {
       playerVelY -= 32 * dt;
       playerPos.y += playerVelY * dt;
@@ -2264,14 +2215,12 @@ function animate(now) {
       }
     }
 
-    // Hard Wall & Fence Collisions on both sides of the map
     playerPos.x = Math.max(-(MAP_HALF_WIDTH - 1.3), Math.min(MAP_HALF_WIDTH - 1.3, playerPos.x));
     playerPos.z = Math.max(-22, Math.min(595, playerPos.z));
 
     playerAvatar.root.position.copy(playerPos);
     playerAvatar.root.rotation.y = playerYaw;
 
-    // Limb animation
     if (moveMag > 0.08 || onTreadmill) {
       walkCycle += dt * (onTreadmill ? 14 : 11);
       const swing = Math.sin(walkCycle) * 0.65;
@@ -2287,7 +2236,46 @@ function animate(now) {
     }
     if (batSwingTimer > 0) batSwingTimer -= dt;
 
-    // Third-person Orbit Camera with Wall Anti-Clip
+    // Con canh gác tuần quanh ổ trứng & đuổi đánh khi lại gần hoặc lấy trứng
+    const room = getServerRoom(currentServerId);
+    room.mapEggs.forEach((egg) => {
+      const gMesh = guardMeshes.get(egg.uid);
+      if (!gMesh) return;
+      const distToNest = Math.hypot(playerPos.x - egg.x, playerPos.z - egg.z);
+      const distToGuard = Math.hypot(playerPos.x - gMesh.position.x, playerPos.z - gMesh.position.z);
+
+      if (distToNest < 7.5 || distToGuard < 8.5 || (carryingEgg && carryingEgg.uid === egg.uid)) {
+        const dx = playerPos.x - gMesh.position.x;
+        const dz = playerPos.z - gMesh.position.z;
+        const d = Math.hypot(dx, dz) || 1;
+        const chaseSpd = 9.2;
+        gMesh.position.x += (dx / d) * chaseSpd * dt;
+        gMesh.position.z += (dz / d) * chaseSpd * dt;
+        gMesh.rotation.y = Math.atan2(dx, dz);
+
+        if (d < 2.1 && guardHitCooldown <= 0) {
+          guardHitCooldown = 1.3;
+          playerPos.z = Math.max(-20, playerPos.z - 5.5);
+          if (carryingEgg && carryingEgg.uid === egg.uid) {
+            carryingEgg = null;
+            if (playerAvatar) playerAvatar.heldEgg.visible = false;
+            showToast("💥 Con canh gác đánh trúng làm bạn rớt trứng!");
+          } else {
+            showToast("⚠️ Con canh gác ổ trứng vừa vả bạn lùi lại!");
+          }
+        }
+      } else {
+        const orbitAng = now * 0.0012 + egg.x;
+        const targetX = egg.x + Math.cos(orbitAng) * 2.5;
+        const targetZ = egg.z + Math.sin(orbitAng) * 2.5;
+        const dx = targetX - gMesh.position.x;
+        const dz = targetZ - gMesh.position.z;
+        gMesh.position.x += dx * 2.5 * dt;
+        gMesh.position.z += dz * 2.5 * dt;
+        gMesh.rotation.y = Math.atan2(dx, dz);
+      }
+    });
+
     const targetX = playerPos.x;
     const targetY = playerPos.y + 2.5;
     const targetZ = playerPos.z;
@@ -2305,8 +2293,10 @@ function animate(now) {
     checkProximityInteractions();
   }
 
-  // Animate Map Eggs & Trail Particles
-  mapEggMeshes.forEach((g) => { g.rotation.y += dt * 1.4; });
+  mapEggMeshes.forEach((g) => {
+    if (g.userData.eggSpin) g.userData.eggSpin.rotation.y += dt * 1.5;
+  });
+
   for (let i = trailParticles.length - 1; i >= 0; i--) {
     const tp = trailParticles[i];
     tp.life -= dt;
@@ -2327,9 +2317,6 @@ window.addEventListener("resize", () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-/* ============================================================================
-   16. AUTO-LOGIN & PWA SERVICE WORKER REGISTRATION
-   ============================================================================ */
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
